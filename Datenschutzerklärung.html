@@ -1,0 +1,413 @@
+<title>Datenschutzerklärung – Spin the Wheel</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-2: #f2f1ec;
+    --ink: #1a2420;
+    --ink-muted: #5b655f;
+    --ink-faint: #8b948e;
+    --accent: #1b6b2e;
+    --accent-ink: #14501f;
+    --accent-soft: #e7f0e9;
+    --warn: #8a6d1d;
+    --warn-soft: #fbf1d9;
+    --warn-border: #e2cd8f;
+    --rule: #dde3de;
+    --shadow: 0 1px 2px rgba(20, 30, 25, 0.04), 0 8px 24px -12px rgba(20, 30, 25, 0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10160f;
+      --surface: #161d15;
+      --surface-2: #1c241b;
+      --ink: #edf2ee;
+      --ink-muted: #a8b3ac;
+      --ink-faint: #77837b;
+      --accent: #5fbf6c;
+      --accent-ink: #8fd699;
+      --accent-soft: #1c2a1e;
+      --warn: #e0b84a;
+      --warn-soft: #2a2412;
+      --warn-border: #4a3f1e;
+      --rule: #2a332c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #10160f;
+    --surface: #161d15;
+    --surface-2: #1c241b;
+    --ink: #edf2ee;
+    --ink-muted: #a8b3ac;
+    --ink-faint: #77837b;
+    --accent: #5fbf6c;
+    --accent-ink: #8fd699;
+    --accent-soft: #1c2a1e;
+    --warn: #e0b84a;
+    --warn-soft: #2a2412;
+    --warn-border: #4a3f1e;
+    --rule: #2a332c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 72px) 20px 96px;
+  }
+
+  header.doc-head {
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.15;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  .doc-meta {
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  hr.brand-rule {
+    border: none;
+    height: 3px;
+    width: 56px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 22px 0 0;
+  }
+
+  .callout {
+    margin: 28px 0 40px;
+    padding: 18px 20px;
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .callout strong {
+    color: var(--warn);
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 48px;
+    box-shadow: var(--shadow);
+  }
+
+  nav.toc h2 {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+  }
+
+  nav.toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+  }
+
+  nav.toc li {
+    font-size: 14px;
+  }
+
+  nav.toc a {
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    gap: 8px;
+  }
+
+  nav.toc a:hover,
+  nav.toc a:focus-visible {
+    color: var(--accent-ink);
+  }
+
+  nav.toc .num {
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-ink);
+    font-weight: 600;
+    width: 1.4em;
+    flex: none;
+  }
+
+  main section {
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+  }
+
+  main section:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.3;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    text-wrap: balance;
+  }
+
+  h2 .num {
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 20px 0 8px;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0 0 14px;
+    max-width: 65ch;
+    color: var(--ink);
+  }
+
+  main section > p:last-child,
+  main section > ul:last-child {
+    margin-bottom: 0;
+  }
+
+  ul {
+    margin: 0 0 14px;
+    padding-left: 22px;
+    max-width: 65ch;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  a {
+    color: var(--accent-ink);
+    text-decoration-color: var(--rule);
+    text-underline-offset: 2px;
+  }
+
+  a:hover, a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  code {
+    background: var(--surface-2);
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  .fill-in {
+    background: var(--warn-soft);
+    border-bottom: 1.5px dashed var(--warn);
+    color: var(--warn);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  footer.doc-foot {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-faint);
+    font-size: 13px;
+  }
+
+  @media (max-width: 520px) {
+    nav.toc ol {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="page">
+  <header class="doc-head">
+    <span class="eyebrow">Spin the Wheel</span>
+    <h1>Datenschutzerklärung</h1>
+    <p class="doc-meta">Stand: 13. August 2026</p>
+    <hr class="brand-rule" />
+  </header>
+
+
+  <nav class="toc" aria-label="Inhaltsverzeichnis">
+    <h2>Inhalt</h2>
+    <ol>
+      <li><a href="#verantwortlicher"><span class="num">01</span>Verantwortlicher</a></li>
+      <li><a href="#grundsaetzliches"><span class="num">02</span>Grundsätzliches</a></li>
+      <li><a href="#lokale-daten"><span class="num">03</span>Lokal gespeicherte Daten</a></li>
+      <li><a href="#analyse-werbung"><span class="num">04</span>Analyse &amp; Werbung</a></li>
+      <li><a href="#in-app-kaeufe"><span class="num">05</span>In-App-Käufe</a></li>
+      <li><a href="#benachrichtigungen"><span class="num">06</span>Benachrichtigungen</a></li>
+      <li><a href="#altersempfehlung"><span class="num">07</span>Altersempfehlung</a></li>
+      <li><a href="#rechte"><span class="num">08</span>Deine Rechte</a></li>
+      <li><a href="#aenderungen"><span class="num">09</span>Änderungen</a></li>
+      <li><a href="#kontakt"><span class="num">10</span>Kontakt</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="verantwortlicher">
+      <h2><span class="num">01</span>Verantwortlicher</h2>
+      <p>Verantwortlich für die Datenverarbeitung im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+      <p>
+        <span class="fill-in">MRGstudios</span><br />
+        <span class="fill-in">Im Dorf 8</span><br />
+        <span class="fill-in">88273 Fronhofen</span><br />
+        <span class="fill-in">Deutschland</span><br />
+        E-Mail: <span class="fill-in">Info.MRGstudios@web.de</span>
+      </p>
+      <p>Im Folgenden „wir" bzw. „der Anbieter" genannt.</p>
+    </section>
+
+    <section id="grundsaetzliches">
+      <h2><span class="num">02</span>Grundsätzliches</h2>
+      <p><strong>Spin the Wheel</strong> ist eine reine Offline-Spielgeld-App. Sie benötigt keinen Account, keine Registrierung und keine Internetverbindung, um zu funktionieren. Es werden <strong>keine personenbezogenen Daten an uns oder Dritte übertragen</strong> – mit einer einzigen, klar abgegrenzten Ausnahme: künftige In-App-Käufe, die über Google Play abgewickelt werden (siehe Abschnitt 5).</p>
+    </section>
+
+    <section id="lokale-daten">
+      <h2><span class="num">03</span>Lokal gespeicherte Daten</h2>
+      <p>Die App speichert folgende Spielstände ausschließlich lokal auf deinem Gerät (in den privaten, app-eigenen <code>SharedPreferences</code>, für andere Apps nicht zugänglich):</p>
+      <ul>
+        <li>Münzstand, Blitze-Anzahl, Level/XP, Erfolge, Vereinswahl, Trainings-Upgrades</li>
+        <li>Spielstatistiken (Anzahl Spins, Gewinne, Serien)</li>
+        <li>Datum des letzten App-Starts und Tages-Serien-Status (für die tägliche Belohnung)</li>
+        <li>Benachrichtigungs-Einstellungen (siehe Abschnitt 6)</li>
+      </ul>
+      <p>Diese Daten verlassen dein Gerät zu keinem Zeitpunkt, werden nicht an uns, an Werbenetzwerke oder an Analyse-Dienste übertragen und werden beim Deinstallieren der App automatisch und vollständig gelöscht.</p>
+      <p>Wir selbst haben <strong>keinen Zugriff</strong> auf diese Daten – es existiert kein Server, an den sie gesendet werden könnten.</p>
+    </section>
+
+    <section id="analyse-werbung">
+      <h2><span class="num">04</span>Analyse &amp; Werbung</h2>
+      <p>Die App verwendet <strong>aktuell keine</strong> Analyse-Tools (z.&nbsp;B. Firebase Analytics), <strong>keine</strong> Werbenetzwerke und <strong>kein</strong> Tracking. Sollte sich das künftig ändern, werden diese Dienste hier vorab benannt und diese Erklärung entsprechend aktualisiert, bevor sie zum Einsatz kommen.</p>
+    </section>
+
+    <section id="in-app-kaeufe">
+      <h2><span class="num">05</span>In-App-Käufe <span style="color:var(--ink-faint); font-size: 13px; font-weight: 500;">(geplant)</span></h2>
+      <p>Wir planen, folgende <strong>einmaligen</strong> In-App-Käufe über den offiziellen In-App-Kauf-Dienst von Google Play anzubieten:</p>
+      <ul>
+        <li>Käuflicher Erwerb von „Blitzen" (virtuelle Zusatzwährung im Spiel)</li>
+        <li>Käufliches Überspringen des 1-Stunden-Timers für den Gratis-Spin</li>
+      </ul>
+      <p><strong>Wichtig:</strong> Die Zahlungsabwicklung selbst erfolgt <strong>ausschließlich über Google Play</strong> (Google Ireland Limited bzw. Google LLC). Wir erhalten und speichern <strong>keine</strong> Zahlungs- oder Kartendaten – diese sieht ausschließlich Google. Uns wird von Google lediglich mitgeteilt, <em>dass</em> ein Kauf erfolgreich war (Produkt-ID, Kaufbestätigung), damit die App den entsprechenden Inhalt freischalten kann. Diese Freischaltungs-Information wird – wie alle anderen Spieldaten – lokal auf deinem Gerät gespeichert (siehe Abschnitt 3).</p>
+      <p>Für die Zahlungsabwicklung durch Google gilt die Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+      <p>Google agiert dabei als eigenständiger Verantwortlicher für die Zahlungsabwicklung, nicht als unser Auftragsverarbeiter.</p>
+    </section>
+
+    <section id="benachrichtigungen">
+      <h2><span class="num">06</span>Benachrichtigungen</h2>
+      <p>Die App kann dir lokale Erinnerungen schicken (z.&nbsp;B. dass deine Tages-Serie ausläuft oder eine Belohnung wartet). Diese Benachrichtigungen werden <strong>vollständig auf deinem Gerät</strong> erzeugt (über den Android-eigenen <code>AlarmManager</code>) – es gibt <strong>keinen Push-Server</strong>, keinen externen Dienst (z.&nbsp;B. Firebase Cloud Messaging) und keine Datenübertragung dafür. Du kannst die Berechtigung jederzeit in den Android-Systemeinstellungen widerrufen, ohne dass dies Auswirkungen auf andere Funktionen der App hat.</p>
+      <p>Für die Wiederherstellung der Erinnerungen nach einem Geräte-Neustart benötigt die App die Berechtigung <code>RECEIVE_BOOT_COMPLETED</code>. Auch hierbei werden keine Daten erfasst oder übertragen.</p>
+    </section>
+
+    <section id="altersempfehlung">
+      <h2><span class="num">07</span>Altersempfehlung</h2>
+      <p>Spin the Wheel enthält simuliertes Glücksspiel (Walzen-Mechanik) <strong>ohne echten Geldeinsatz und ohne Gewinnmöglichkeit von echtem Geld oder Sachwerten</strong>. Die App richtet sich nicht gezielt an Kinder. Die verbindliche Altersfreigabe ergibt sich aus der Einstufung im jeweiligen App-Store (Google Play Content-Rating).</p>
+    </section>
+
+    <section id="rechte">
+      <h2><span class="num">08</span>Deine Rechte</h2>
+      <p>Da die App selbst keine personenbezogenen Daten an uns überträgt, laufen die meisten Betroffenenrechte technisch ins Leere – dein Spielstand liegt ausschließlich bei dir auf dem Gerät und lässt sich durch Löschen der App-Daten oder Deinstallation jederzeit selbst entfernen.</p>
+      <p>Sobald du In-App-Käufe tätigst (Abschnitt 5), können dir gegenüber Google als eigenständigem Verantwortlichen die üblichen DSGVO-Rechte zustehen (Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit, Widerspruch). Bitte wende dich hierfür direkt an Google: <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener">myaccount.google.com/data-and-privacy</a></p>
+      <p>Für Anfragen zu dieser App kannst du dich jederzeit an uns wenden (siehe Abschnitt 10).</p>
+    </section>
+
+    <section id="aenderungen">
+      <h2><span class="num">09</span>Änderungen</h2>
+      <p>Wir passen diese Datenschutzerklärung an, sobald sich der Funktionsumfang der App ändert (z.&nbsp;B. bei Einführung von Werbung, Analyse-Tools oder neuen Datenverarbeitungen). Es gilt jeweils die zum Zeitpunkt deines App-Aufrufs veröffentlichte Fassung.</p>
+    </section>
+
+    <section id="kontakt">
+      <h2><span class="num">10</span>Kontakt</h2>
+      <p>Bei Fragen zum Datenschutz wende dich an:</p>
+      <p>
+        <span class="fill-in">MRGstudios</span><br />
+        <span class="fill-in">Info.MRGstudios@web.de</span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="doc-foot">
+    Spin the Wheel — Datenschutzerklärung · Stand 13. August 2026
+  </footer>
+</div>
